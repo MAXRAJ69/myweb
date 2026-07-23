@@ -39,7 +39,7 @@ export default function Contact() {
               whileHover={{ scale: 1.05, backgroundColor: "rgba(250,204,21,0.1)" }}
               whileTap={{ scale: 0.95 }}
               href="tel:+917083681050"
-              className="px-10 py-5 rounded-full bg-white/5 backdrop-blur-md text-white font-semibold text-lg border border-white/20 hover:border-banana hover:text-banana transition-all duration-300 flex items-center gap-2 shadow-xl"
+              className="px-10 py-5 rounded-full bg-white/5 backdrop-blur-md text-white font-semibold text-lg border border-black/20 hover:border-banana hover:text-yellow-600 transition-all duration-300 flex items-center gap-2 shadow-xl"
             >
               +91 7083681050
             </motion.a>
@@ -50,10 +50,9 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
-          className="mt-32 pt-8 border-t border-white/10 text-gray-500 text-sm flex flex-col md:flex-row justify-between items-center"
+          className="mt-32 pt-8 border-t border-white/10 text-gray-400 text-sm flex flex-col md:flex-row justify-between items-center"
         >
           <p>&copy; {new Date().getFullYear()} Raj Wankhade. All rights reserved.</p>
-          <p className="mt-2 md:mt-0">Built with Next.js, Framer Motion & Tailwind CSS.</p>
         </motion.div>
       </div>
     </footer>

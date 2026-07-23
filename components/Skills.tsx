@@ -47,7 +47,7 @@ export default function Skills() {
             whileHover={{ y: -5 }}
             className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:border-banana/50 transition-all duration-300 shadow-2xl hover:shadow-[0_0_30px_-10px_rgba(250,204,21,0.2)]"
           >
-            <h3 className="text-2xl font-bold mb-6 text-white tracking-tight flex items-center gap-3">
+            <h3 className="text-2xl font-bold mb-6 text-gray-50 tracking-tight flex items-center gap-3">
               <span className="w-8 h-px bg-banana"></span>
               {category.title}
             </h3>
@@ -60,7 +60,7 @@ export default function Skills() {
                   viewport={{ once: true }}
                   transition={{ delay: (index * 0.1) + (sIndex * 0.05), duration: 0.3 }}
                   whileHover={{ scale: 1.05, y: -2 }}
-                  className="px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-gray-300 border border-white/10 hover:border-banana hover:text-banana hover:bg-banana/10 transition-colors cursor-default shadow-sm"
+                  className="px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-gray-200 border border-white/10 hover:border-banana hover:text-banana hover:bg-banana/10 transition-colors cursor-default shadow-sm"
                 >
                   {skill}
                 </motion.span>
