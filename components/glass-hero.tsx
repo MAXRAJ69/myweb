@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const DESKTOP_RADIUS = 235;
 const MOBILE_RADIUS = 150;
@@ -28,11 +29,29 @@ export default function GlassHero() {
       // Interpolate radius
       currentRadius.current += (targetRadius.current - currentRadius.current) * lerpFactorRadius;
 
+      // Calculate tilt based on mouse position (normalized from -1 to 1)
+      let tiltX = 0;
+      let tiltY = 0;
+      let normX = 0;
+      let normY = 0;
+      if (!isTouch.current && smoothedPos.current.x !== -999) {
+          const centerX = window.innerWidth / 2;
+          const centerY = window.innerHeight / 2;
+          normX = (smoothedPos.current.x - centerX) / centerX;
+          normY = (smoothedPos.current.y - centerY) / centerY;
+          tiltX = normY * -8; // Max 8 degrees up/down
+          tiltY = normX * 8;  // Max 8 degrees left/right
+      }
+
       // Update CSS variables
       if (containerRef.current) {
         containerRef.current.style.setProperty("--reveal-x", `${smoothedPos.current.x}px`);
         containerRef.current.style.setProperty("--reveal-y", `${smoothedPos.current.y}px`);
         containerRef.current.style.setProperty("--reveal-radius", `${currentRadius.current}px`);
+        containerRef.current.style.setProperty("--tilt-x", `${tiltX}deg`);
+        containerRef.current.style.setProperty("--tilt-y", `${tiltY}deg`);
+        containerRef.current.style.setProperty("--glare-x", `${(normX + 1) * 50}%`);
+        containerRef.current.style.setProperty("--glare-y", `${(normY + 1) * 50}%`);
       }
 
       frameId.current = requestAnimationFrame(loop);
@@ -101,24 +120,35 @@ export default function GlassHero() {
         onTouchCancel={handleTouchEnd}
     >
         {/* Layer 1: Base Portrait */}
-        <div 
-            className="absolute inset-0 bg-center bg-no-repeat bg-cover z-0 animate-base-portrait"
-            style={{ backgroundImage: 'url(/images/Base_image_desktop.png)' }}
-            aria-hidden="true"
-        />
+        <div className="absolute inset-0 z-0 pointer-events-none">
+            <Image 
+                src="/images/Base_image_desktop.png"
+                alt="Base Portrait"
+                fill
+                priority
+                className="object-cover object-center animate-base-portrait"
+            />
+        </div>
 
         {/* Layer 2: Reveal Portrait with Masking */}
         <div 
-            className="absolute inset-0 bg-center bg-no-repeat bg-cover z-10"
+            className="absolute inset-0 z-10 pointer-events-none"
             style={{ 
-                backgroundImage: 'url(/images/Reveal_image_desktop.png)',
                 maskImage: 'radial-gradient(circle var(--reveal-radius, 0px) at var(--reveal-x, -999px) var(--reveal-y, -999px), black 40%, transparent 100%)',
                 WebkitMaskImage: 'radial-gradient(circle var(--reveal-radius, 0px) at var(--reveal-x, -999px) var(--reveal-y, -999px), black 40%, transparent 100%)',
                 maskRepeat: 'no-repeat',
                 WebkitMaskRepeat: 'no-repeat'
             }}
             aria-hidden="true"
-        />
+        >
+            <Image 
+                src="/images/Reveal_image_desktop.png"
+                alt="Reveal Portrait"
+                fill
+                priority
+                className="object-cover object-center"
+            />
+        </div>
 
         {/* Layer 3: Technical grid and large circle */}
         <div className="absolute inset-0 z-20 pointer-events-none opacity-[0.07] bg-technical-grid mix-blend-multiply" aria-hidden="true">
@@ -136,10 +166,28 @@ export default function GlassHero() {
                     initial={{ opacity: 0, y: 40, filter: 'blur(20px)' }}
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    className="max-w-xl lg:max-w-[40vw] xl:max-w-lg relative z-10 p-5 md:p-8 rounded-[2rem] bg-white/30 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)] overflow-hidden"
+                    className="max-w-xl lg:max-w-[40vw] xl:max-w-lg relative z-10"
+                    style={{ perspective: '1200px' }}
                 >
+                    <div 
+                        className="relative p-5 md:p-8 rounded-[2rem] bg-white/30 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)] overflow-hidden transition-transform duration-100 ease-out will-change-transform"
+                        style={{ 
+                            transform: 'rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))',
+                            transformStyle: 'preserve-3d'
+                        }}
+                    >
                     {/* Subtle inner highlight for the glass card */}
                     <div className="absolute inset-0 bg-gradient-to-tr from-white/40 via-transparent to-white/10 pointer-events-none" />
+                    
+                    {/* Dynamic Glare Effect */}
+                    <div 
+                        className="absolute inset-0 pointer-events-none opacity-60"
+                        style={{
+                            background: 'radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,0.8) 0%, transparent 50%)',
+                            mixBlendMode: 'overlay',
+                            transform: 'translateZ(1px)' // Pop slightly above background
+                        }}
+                    />
                     
                     <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter mb-3 leading-none relative z-10">
                         <div className="overflow-hidden pb-3">
@@ -163,19 +211,36 @@ export default function GlassHero() {
                             <strong className="text-black font-extrabold bg-white/50 px-2 py-1 rounded-lg mt-2 inline-block">Embedded Systems</strong>.
                         </motion.p>
                     </div>
-                    <div className="relative z-10">
+                    <div className="relative z-10" style={{ transform: 'translateZ(20px)' }}>
                         <motion.div 
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                            initial="hidden"
+                            animate="visible"
+                            variants={{
+                                hidden: { opacity: 0 },
+                                visible: {
+                                    opacity: 1,
+                                    transition: { staggerChildren: 0.1, delayChildren: 0.9 }
+                                }
+                            }}
                             className="flex flex-wrap gap-3 pointer-events-auto"
                         >
-                            <motion.span whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-4 py-2 rounded-full border-[1.5px] border-gray-800/40 bg-white/40 text-black text-xs md:text-sm font-semibold backdrop-blur-md transition-colors hover:bg-black hover:text-white hover:border-black cursor-pointer shadow-sm">Hardware</motion.span>
-                            <motion.span whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-4 py-2 rounded-full border-[1.5px] border-gray-800/40 bg-white/40 text-black text-xs md:text-sm font-semibold backdrop-blur-md transition-colors hover:bg-black hover:text-white hover:border-black cursor-pointer shadow-sm">Firmware</motion.span>
-                            <motion.span whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-4 py-2 rounded-full border-[1.5px] border-gray-800/40 bg-white/40 text-black text-xs md:text-sm font-semibold backdrop-blur-md transition-colors hover:bg-black hover:text-white hover:border-black cursor-pointer shadow-sm">Cloud</motion.span>
-                            <motion.span whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-4 py-2 rounded-full border-[1.5px] border-gray-800/40 bg-white/40 text-black text-xs md:text-sm font-semibold backdrop-blur-md transition-colors hover:bg-black hover:text-white hover:border-black cursor-pointer shadow-sm">Developer</motion.span>
-                            <motion.span whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-4 py-2 rounded-full border-[1.5px] border-gray-800/40 bg-white/40 text-black text-xs md:text-sm font-semibold backdrop-blur-md transition-colors hover:bg-black hover:text-white hover:border-black cursor-pointer shadow-sm">Marketing</motion.span>
+                            {["Hardware", "Firmware", "Cloud", "Developer", "Marketing"].map((tag) => (
+                                <motion.span 
+                                    key={tag}
+                                    variants={{
+                                        hidden: { opacity: 0, y: 15, scale: 0.8 },
+                                        visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 350, damping: 25 } }
+                                    }}
+                                    whileHover={{ scale: 1.1, y: -3 }} 
+                                    whileTap={{ scale: 0.95 }} 
+                                    className="px-4 py-2 rounded-full border-[1.5px] border-gray-800/40 bg-white/40 text-black text-xs md:text-sm font-semibold backdrop-blur-md transition-colors hover:bg-black hover:text-white hover:border-black cursor-pointer shadow-sm"
+                                >
+                                    {tag}
+                                </motion.span>
+                            ))}
                         </motion.div>
+                    </div>
+                    
                     </div>
                 </motion.div>
 

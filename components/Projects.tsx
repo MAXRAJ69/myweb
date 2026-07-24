@@ -44,7 +44,7 @@ export default function Projects() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-32 sm:px-6 lg:px-8 text-white relative z-10">
+    <div className="max-w-7xl mx-auto px-4 py-16 md:py-32 sm:px-6 lg:px-8 text-white relative z-10">
       <motion.div 
         initial="hidden"
         whileInView="visible"

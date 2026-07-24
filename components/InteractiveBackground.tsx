@@ -15,7 +15,10 @@ export default function InteractiveBackground() {
 
   useEffect(() => {
     // Generate snow
-    const newFlakes = Array.from({ length: 80 }).map((_, i) => ({
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const flakeCount = isMobile ? 30 : 80;
+    
+    const newFlakes = Array.from({ length: flakeCount }).map((_, i) => ({
       id: i,
       left: `${Math.random() * 100}%`,
       size: Math.random() * 4 + 2, // 2px to 6px
@@ -68,8 +71,8 @@ export default function InteractiveBackground() {
       ))}
 
       {/* 3. Deep Space Nebula Effects */}
-      <div className="absolute top-[10%] left-[20%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-purple-900/30 rounded-full mix-blend-screen filter blur-[100px] animate-pulse" style={{ animationDuration: '8s' }} />
-      <div className="absolute bottom-[10%] right-[10%] w-[60vw] h-[40vw] max-w-[700px] max-h-[500px] bg-blue-900/20 rounded-full mix-blend-screen filter blur-[120px] animate-pulse" style={{ animationDuration: '12s' }} />
+      <div className="hidden md:block absolute top-[10%] left-[20%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-purple-900/30 rounded-full mix-blend-screen filter blur-[100px] animate-pulse" style={{ animationDuration: '8s' }} />
+      <div className="hidden md:block absolute bottom-[10%] right-[10%] w-[60vw] h-[40vw] max-w-[700px] max-h-[500px] bg-blue-900/20 rounded-full mix-blend-screen filter blur-[120px] animate-pulse" style={{ animationDuration: '12s' }} />
 
       {/* 4. Distant CSS Planet */}
       <div className="absolute top-[15%] right-[15%] w-32 h-32 md:w-48 md:h-48 rounded-full opacity-80" 
@@ -80,15 +83,15 @@ export default function InteractiveBackground() {
       />
 
       {/* 5. Glowing Ice/Space Platforms */}
-      <div className="absolute top-[30%] left-[5%] w-[30vw] max-w-[300px] h-[4px] bg-cyan-400/30 rounded-full blur-[1px] animate-float opacity-80 shadow-[0_0_15px_rgba(34,211,238,0.5)]" style={{ animationDelay: '0s' }} />
+      <div className="hidden md:block absolute top-[30%] left-[5%] w-[30vw] max-w-[300px] h-[4px] bg-cyan-400/30 rounded-full blur-[1px] animate-float opacity-80 shadow-[0_0_15px_rgba(34,211,238,0.5)]" style={{ animationDelay: '0s' }} />
       
-      <div className="absolute top-[60%] right-[20%] w-[20vw] max-w-[200px] h-[3px] bg-purple-400/30 rounded-full blur-[1px] animate-float opacity-80 shadow-[0_0_15px_rgba(192,132,252,0.5)]" style={{ animationDelay: '2s' }} />
+      <div className="hidden md:block absolute top-[60%] right-[20%] w-[20vw] max-w-[200px] h-[3px] bg-purple-400/30 rounded-full blur-[1px] animate-float opacity-80 shadow-[0_0_15px_rgba(192,132,252,0.5)]" style={{ animationDelay: '2s' }} />
 
-      <div className="absolute bottom-[25%] left-[25%] w-[25vw] max-w-[250px] h-[3px] bg-blue-400/30 rounded-full blur-[1px] animate-float opacity-80 shadow-[0_0_15px_rgba(96,165,250,0.5)]" style={{ animationDelay: '4s' }} />
+      <div className="hidden md:block absolute bottom-[25%] left-[25%] w-[25vw] max-w-[250px] h-[3px] bg-blue-400/30 rounded-full blur-[1px] animate-float opacity-80 shadow-[0_0_15px_rgba(96,165,250,0.5)]" style={{ animationDelay: '4s' }} />
 
       {/* 5. The glowing orb following cursor (Soft white/cyan flare) */}
       <motion.div
-        className="absolute rounded-full z-20 mix-blend-overlay"
+        className="hidden md:block absolute rounded-full z-20 mix-blend-overlay"
         style={{
           width: 800,
           height: 800,

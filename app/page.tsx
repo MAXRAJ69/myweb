@@ -1,9 +1,11 @@
+import dynamic from "next/dynamic";
 import GlassHero from "@/components/glass-hero";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import Skills from "@/components/Skills";
-import Contact from "@/components/Contact";
 import InteractiveBackground from "@/components/InteractiveBackground";
+
+const Projects = dynamic(() => import("@/components/Projects"), { ssr: true });
+const Experience = dynamic(() => import("@/components/Experience"), { ssr: true });
+const Skills = dynamic(() => import("@/components/Skills"), { ssr: true });
+const Contact = dynamic(() => import("@/components/Contact"), { ssr: true });
 
 export default function Home() {
   return (

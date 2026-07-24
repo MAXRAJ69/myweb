@@ -23,7 +23,7 @@ export default function Skills() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-24 sm:px-6 lg:px-8 text-white relative z-10">
+    <div className="max-w-7xl mx-auto px-4 py-16 md:py-24 sm:px-6 lg:px-8 text-white relative z-10">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -53,17 +53,20 @@ export default function Skills() {
             </h3>
             <div className="flex flex-wrap gap-3">
               {category.skills.map((skill, sIndex) => (
-                <motion.span 
+                <motion.a 
                   key={sIndex}
+                  href={`https://www.google.com/search?q=${encodeURIComponent(skill + (category.title === 'Programming' ? ' programming' : ' technology'))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: (index * 0.1) + (sIndex * 0.05), duration: 0.3 }}
                   whileHover={{ scale: 1.05, y: -2 }}
-                  className="px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-gray-200 border border-white/10 hover:border-banana hover:text-banana hover:bg-banana/10 transition-colors cursor-default shadow-sm"
+                  className="px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-gray-200 border border-white/10 hover:border-banana hover:text-banana hover:bg-banana/10 transition-colors cursor-pointer shadow-sm"
                 >
                   {skill}
-                </motion.span>
+                </motion.a>
               ))}
             </div>
           </motion.div>

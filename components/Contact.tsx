@@ -1,10 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export default function Contact() {
+  const [mailLink, setMailLink] = useState("https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar97436@gmail.com");
+
+  useEffect(() => {
+    // If it's a mobile device, use mailto: to trigger the native mail app (like Gmail)
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+      setMailLink("mailto:rajkumar97436@gmail.com");
+    }
+  }, []);
+
   return (
-    <footer className="w-full bg-transparent py-32 border-t border-white/10 relative overflow-hidden z-10">
+    <footer className="w-full bg-transparent py-16 md:py-32 border-t border-white/10 relative overflow-hidden z-10">
       {/* Background glow */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
         <div className="w-[500px] h-[500px] bg-banana/30 rounded-full blur-[120px]"></div>
@@ -28,7 +38,7 @@ export default function Contact() {
             <motion.a
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=rajkumar97436@gmail.com"
+              href={mailLink}
               target="_blank"
               rel="noopener noreferrer"
               className="px-10 py-5 rounded-full bg-banana text-black font-bold text-lg hover:bg-banana-400 transition-colors duration-300 flex items-center gap-2 shadow-[0_0_30px_-5px_rgba(250,204,21,0.5)]"
